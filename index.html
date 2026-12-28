@@ -1,37 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 <style>
-body{ background:#0a1a3a; color:white; text-align:center; font-family:Arial; padding:20px; }
-h1{ color:gold; font-size:42px; }
-h2{ font-size:30px; color:#ffccff; }
-.card{ background:#132a5c; border:2px solid gold; border-radius:20px; padding:25px; max-width:550px; margin:auto; }
-.poetry{ font-size:22px; line-height:2; }
-button{ background:gold; border:none; padding:12px 25px; font-size:18px; border-radius:20px; margin-top:20px; cursor:pointer; }
-.footer{ margin-top:20px; font-size:20px; color:gold; font-style:italic; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#ffc0cb;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:white;max-width:520px;width:100%;border-radius:20px;padding:32px 28px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.15)}
+h1{color:#ff2e7e;font-size:32px}
+p{color:#444;font-size:16px;line-height:1.6;margin-top:14px}
+.quote{color:#777;font-style:italic;font-size:14px;margin:22px 0}
+.emojis{font-size:38px;margin:10px 0;letter-spacing:10px}
+button{background:#ff2e7e;color:white;border:none;padding:13px 24px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer}
+#surprise{display:none;color:#e91e63;font-weight:700;font-size:17px;margin-top:16px}
 </style>
 </head>
 <body>
-<h1>🎂 Happy Birthday 🎂</h1>
-<h2>My husband 👑</h2>
 <div class="card">
-<div class="poetry">
-𝑴𝒚 𝒍𝒊𝒇𝒆🤌😩𓆩♡𓆪 حیــاتــی<br>
-𝑴𝒚 𝒔𝒐𝒖𝒍🤭👥𓆩♡𓆪 روحــی<br>
-𝑴𝒚 𝒌𝒊𝒏𝒈🫰🥹𓆩♡𓆪 سلطــانــی<br>
-𝑴𝒚 𝒑𝒓𝒊𝒏𝒄𝒆 💋♥️𓆩♡𓆪 امیــر<br>
-𝑴𝒚 𝒆𝒚𝒆𝒔👀🫣𓆩♡𓆪 عــی<br>
-𝑴𝒚 𝒍𝒊𝒇𝒆🌷🎀𓆩♡𓆪 عمــری<br>
-𝑴𝒚 𝒉𝒆𝒂𝒓𝒕🫀🫂𓆩♡𓆪 قلبــی<br>
-𝑴𝒚 𝒃𝒆𝒍𝒐𝒗𝒆𝒅 🫵🥹𓆩♡𓆪 عــزیــزی<br>
-𝑴𝒚 𝒔𝒖𝒏🦢🌍𓆩♡𓆪 شمســی<br>
-𝑴𝒚 𝒍𝒊𝒈𝒉𝒕👉🏻👈🏻😇𓆩♡𓆪 نــوری<br>
-𝑴𝒚 𝒍𝒐𝒗𝒆 ❤🥹𓆩♡𓆪 حبیبــی
+<h1>🎂 Happy Birthday!</h1>
+<p>Wishing you a day filled with love, laughter, and everything that makes you smile. May this year bring you happiness, success, and unforgettable memories.</p>
+<div class="emojis">🎉 🎈 🎁</div>
+<p class="quote">"Count your life by smiles, not tears. Count your age by friends, not years."</p>
+<button onclick="surprise()">Click for a Surprise ✨</button>
+<div id="surprise">You are amazing! Have the best birthday ever! ❤️</div>
 </div>
-<button onclick="alert('Happy Birthday! Allah Apko Hamesha Khush Rakhe')">Celebrate 🎉</button>
-</div>
-<p class="footer">✨ Made with ❤️ by your loving wife ✨</p>
+<script>
+function surprise(){
+  document.getElementById('surprise').style.display='block';
+  var end = Date.now() + 1500;
+  (function frame(){
+    confetti({particleCount: 6, angle: 60, spread: 60, origin:{x:0}});
+    confetti({particleCount: 6, angle: 120, spread: 60, origin:{x:1}});
+    if(Date.now() < end) requestAnimationFrame(frame);
+  })();
+}
+window.onload = function(){ confetti({particleCount:150, spread:100, origin:{y:0.2}}); }
+</script>
 </body>
 </html>
